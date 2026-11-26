@@ -70,3 +70,12 @@ coverage
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vercel
+
+# Añadido por Generador de Proyectos IA Tecnotics
+graphify-out/cache/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.key
+*.pem
