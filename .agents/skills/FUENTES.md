@@ -2,7 +2,7 @@
 
 Los roles (`jefe-de-proyecto`, `programador-analista`, `disenador-grafico`, `investigador`)
 y `marca-tecnotics` son de Generador de Proyectos IA Tecnotics. Las demás son open source.
-Paquetes elegidos (en `.agents/equipo.json`): Base, Web, Datos, GitHub Actions.
+Paquetes elegidos (en `.agents/equipo.json`): Base, Web, Datos, GitHub Actions, Arte.
 
 | Skill | Rol | Paquete | Origen | Licencia |
 |---|---|---|---|---|
@@ -27,3 +27,5 @@ Paquetes elegidos (en `.agents/equipo.json`): Base, Web, Datos, GitHub Actions.
 | `sql-code-review` | programador-analista | Datos | https://github.com/github/awesome-copilot/tree/93fc8b9ee3ef/skills/sql-code-review | MIT |
 | `authoring-github-workflows` | programador-analista | GitHub Actions | https://github.com/managedcode/dotnet-skills/tree/6c69830ec1b8/catalog/Tools/Official-DotNet-Authoring-Github-Workflows/skills/authoring-github-workflows | MIT |
 | `github-actions-hardening` | programador-analista | GitHub Actions | https://github.com/github/awesome-copilot/tree/93fc8b9ee3ef/skills/github-actions-hardening | MIT |
+| `algorithmic-art` | disenador-grafico | Arte | https://github.com/anthropics/skills/tree/e4bb5d960d87/skills/algorithmic-art | Apache-2.0 |
+| `canvas-design` | disenador-grafico | Arte | https://github.com/anthropics/skills/tree/e4bb5d960d87/skills/canvas-design | Apache-2.0 |

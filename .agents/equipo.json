@@ -2,7 +2,8 @@
   "paquetes": [
     "web",
     "datos",
-    "github-actions"
+    "github-actions",
+    "arte"
   ],
   "extra": [],
   "desactivadas": []
