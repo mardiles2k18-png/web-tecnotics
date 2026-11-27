@@ -101,6 +101,20 @@ revisa con la checklist corta y se publica.
 
 Siempre se usa la identidad del cliente (`clientes/<c>/identidad/`).
 
+**Herramienta de producción: TECNOTICS-CREATIVE-STUDIO.** Ese proyecto es una
+aplicación de Windows (versión 0.2.0) que ya produce afiches en los formatos de
+Instagram, Facebook, TikTok, WhatsApp y web. Su video MP4 está en desarrollo.
+La central **se apoya en él, pero no se fusionan**, porque son tecnologías
+distintas y cada uno avanza a su ritmo:
+
+- **La central decide y registra:** brief, concepto, aprobación, calendario y
+  dónde quedó cada pieza.
+- **Creative Studio produce:** afiches y videos, a partir de la identidad del
+  cliente que guarda la central.
+- Lo que Creative Studio aún no hace (por ejemplo, banners para la web) lo
+  hacen las IAs directamente.
+- Las piezas terminadas se guardan en `clientes/<c>/publicidad/<campaña>/piezas/`.
+
 ## 4. El cuestionario del cliente
 
 Se pregunta **por bloques, de a poco**, nunca todo junto. Lo que el usuario no
@@ -215,9 +229,11 @@ sesión dedicada, y verificando la página al final.
 - Hosting según el tipo de página (sección 5), con el servidor Hetzner actual como base.
 - Las copias de trabajo de las páginas viven en `sitios/`, sin subirse a la central.
 
-## 11. Preguntas abiertas para el usuario
+## 11. Respuestas del usuario (2026-11-26)
 
-1. ¿Tienes acceso al servidor de Hetzner (usuario y clave, o llave SSH), o lo instaló otra persona?
-2. ¿Quieres que la central también haga **cotizaciones** para los clientes?
-3. Ya tienes el repositorio **TECNOTICS-CREATIVE-STUDIO** ("estudio audiovisual
-   y publicitario"). ¿La publicidad debería apoyarse en él o empezar de cero aquí?
+1. **Acceso a Hetzner:** sí, el usuario tiene acceso al servidor.
+2. **Cotizaciones:** sí, cuando se necesiten. Son opcionales en la fase 3 y se
+   hacen con `plantillas/cotizacion.md`. Se guardan en `clientes/<c>/cotizaciones/`.
+3. **Publicidad:** el usuario pidió la recomendación de Claude. La central se
+   apoya en TECNOTICS-CREATIVE-STUDIO como herramienta de producción, sin
+   fusionarlos (ver sección 3.1).
