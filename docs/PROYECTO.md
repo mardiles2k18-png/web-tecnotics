@@ -17,7 +17,23 @@ Por definir en la primera sesión
 
 ## Tecnologías
 
-Next.js, React, TypeScript, Tailwind CSS, Supabase/PostgreSQL, Vercel
+Next.js, React, TypeScript, Tailwind CSS, PostgreSQL. Hosting real: servidor
+propio en Hetzner (no Vercel; ver "Dónde está publicado").
+
+## Dónde está publicado
+
+- **Dominio:** https://tecnotics.cl. Los DNS están en **Cloudflare** (nameservers
+  `mckenzie` y `mike.ns.cloudflare.com`), que también hace de proxy/CDN.
+- **Servidor:** **Hetzner Cloud** (Alemania), proyecto "Default" de la cuenta de
+  Tecnotics. Costo aproximado: US$ 21 al mes, cobrado a tarjeta de crédito
+  (factura de octubre 2026: US$ 21,09).
+- **Cómo se sirve:** Cloudflare → **Caddy** (proxy inverso en el servidor) →
+  Next.js (`next start`, puerto 3000).
+- **Tareas automáticas:** GitHub Actions (`.github/workflows/sync-prices.yml`)
+  llama a `https://tecnotics.cl/api/cron/sync-prices` cada 6 horas para
+  actualizar los precios de licencias.
+- **Pendiente de documentar:** tipo de servidor en Hetzner, cómo se despliega una
+  versión nueva, dónde vive la base de datos (`DATABASE_URL`) y quién tiene acceso.
 
 ## Reparto de trabajo entre agentes
 

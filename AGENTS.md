@@ -59,7 +59,9 @@ repositorio y la misma memoria. Este archivo es la fuente de verdad para los tre
 
 ## Datos técnicos
 
-- Tecnologías: Next.js, React, TypeScript, Tailwind CSS, Supabase/PostgreSQL, Vercel
+- Tecnologías: Next.js, React, TypeScript, Tailwind CSS, PostgreSQL
+- Publicado en: https://tecnotics.cl (Cloudflare → Caddy → servidor Hetzner Cloud).
+  Detalle en `docs/PROYECTO.md`, sección "Dónde está publicado".
 - Cómo ejecutar / probar: (completar cuando exista)
 
 <!-- equipo:inicio -->
