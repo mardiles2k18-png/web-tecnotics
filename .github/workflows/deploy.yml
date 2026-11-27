@@ -18,6 +18,9 @@ jobs:
           script: |
             set -e
             cd /opt/tecnotics/tecnotics-platform
+            # The repo was renamed from tecnotics-platform to web-tecnotics.
+            git remote set-url origin "$(git remote get-url origin | sed -E 's#/tecnotics-platform(\.git)?$#/web-tecnotics.git#')"
+            echo "origin: $(git remote get-url origin | sed -E 's#://[^@/]*@#://***@#')"
             git fetch origin main
             git reset --hard origin/main
             pnpm install --frozen-lockfile
