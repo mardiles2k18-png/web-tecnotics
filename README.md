@@ -1,6 +1,6 @@
-# Tecnotics Platform
+# web-tecnotics
 
-Plataforma web oficial de Tecnotics. La version `0.1.0` prepara la base del ecosistema digital: sitio corporativo, servicios, SEO y estructura futura para ecommerce, CRM, ordenes de trabajo, inventario, dashboard, IA y Laboratorio Arcade.
+Código de https://tecnotics.cl, la página oficial de Tecnotics. Se trabaja desde la central privada `tecnotics-platform` (estudio web Tecnotics). La version `0.1.0` prepara la base del ecosistema digital: sitio corporativo, servicios, SEO y estructura futura para ecommerce, CRM, ordenes de trabajo, inventario, dashboard, IA y Laboratorio Arcade.
 
 ## Stack
 
