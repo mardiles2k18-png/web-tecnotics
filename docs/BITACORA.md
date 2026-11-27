@@ -13,8 +13,11 @@ Lo más reciente va arriba. Formato:
 - Hecho: revisé qué hace el código hoy (sitio, tienda, panel admin) y averigüé
   dónde está publicado: tecnotics.cl con Cloudflare → Caddy en un servidor de
   Hetzner Cloud (confirmado con la factura de Hetzner). Anotado en `docs/PROYECTO.md`.
-- Pendiente: completar objetivo y alcance en `docs/PROYECTO.md`; documentar cómo
-  se despliega en Hetzner y dónde está la base de datos.
+- Hecho: el usuario replantea el proyecto como estudio web y publicitario.
+  Propuesta en `docs/planes/2026-11-26-estudio-web-diseno.md` (central + un
+  repositorio por página, 8 fases, publicidad, servidores, 2 roles nuevos).
+- Pendiente: aprobación de la propuesta; luego separar tecnotics.cl, armar la
+  central y construir Graphify.
 - Notas para el otro agente: el README y AGENTS.md dicen Vercel, pero el hosting
   real es Hetzner.
 

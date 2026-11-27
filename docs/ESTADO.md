@@ -1,20 +1,24 @@
 # Estado actual
 
-**Turno:** libre
+**Turno:** Claude
 **Última actualización:** 2026-11-26
 
 ## En qué estamos
 
-Proyecto existente incorporado a Generador de Proyectos IA Tecnotics. La memoria compartida
-está recién creada: todavía no describe el código actual.
+El proyecto se replantea: `tecnotics-platform` pasa de ser la página tecnotics.cl
+a ser la **central de un estudio web y publicitario** (un repositorio por cada
+página de cliente). Propuesta escrita en
+`docs/planes/2026-11-26-estudio-web-diseno.md`, **esperando aprobación del usuario**.
 
 ## Próximos pasos
 
-1. Construir el grafo de Graphify (`/graphify .` en Claude, `$graphify .` en Codex, `/graphify .` en Antigravity).
-2. Jefe de proyecto: leer el grafo y el código, y completar `docs/PROYECTO.md`
-   (qué hace hoy, objetivo, alcance) y este archivo, con el usuario.
-3. Programador y analista: documentar en `AGENTS.md` cómo ejecutar y probar.
+1. Usuario: aprobar o ajustar la propuesta y responder sus 3 preguntas abiertas.
+2. Hacer privado el repositorio (hoy es público).
+3. Separar tecnotics.cl a `web-tecnotics` sin cortar la página (ver sección 9 de la propuesta).
+4. Armar la central: carpetas, método, plantillas, registro de clientes y skills nuevas.
+5. Construir el grafo con `/graphify .`.
 
 ## Bloqueos o dudas abiertas
 
-Ninguno.
+- Cada push a `main` de este repositorio publica y reinicia tecnotics.cl en
+  Hetzner (`.github/workflows/deploy.yml`). Se resuelve en el paso 3.
