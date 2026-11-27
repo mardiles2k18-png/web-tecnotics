@@ -1,0 +1,9 @@
+{
+  "paquetes": [
+    "web",
+    "datos",
+    "github-actions"
+  ],
+  "extra": [],
+  "desactivadas": []
+}
