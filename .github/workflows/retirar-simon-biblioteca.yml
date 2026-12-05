@@ -81,6 +81,8 @@ jobs:
             [ "$RC" -le 1 ]
             sudo -n chmod 600 "$COPIA"
             LISTA="$(sudo -n tar tzf "$COPIA")"
+            echo "   entradas: $(wc -l <<<"$LISTA"); de var/lib y etc:"
+            grep -E '^(var/lib|etc)/' <<<"$LISTA" | sed 's/^/     /' || true
             grep -q 'var/lib/simon-biblioteca/tickets.json' <<<"$LISTA"
             grep -q '^srv/simon-biblioteca/' <<<"$LISTA"
             echo "   copia lista: $COPIA ($(sudo -n du -h "$COPIA" | cut -f1), $(wc -l <<<"$LISTA") entradas)"
