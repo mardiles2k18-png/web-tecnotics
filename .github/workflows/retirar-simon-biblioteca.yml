@@ -1,0 +1,52 @@
+# Workflow de una sola vez: retira el servicio viejo de la Biblioteca de Simon
+# (simon.tecnotics.cl ahora la atiende un Worker de Cloudflare). Se borra al terminar.
+# El repositorio es público: el registro solo imprime estados, nunca contenidos.
+name: Retirar simon-biblioteca (una vez)
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "revisar (solo mira) o ejecutar (respalda, apaga y borra)"
+        required: true
+        default: revisar
+        type: choice
+        options: [revisar, ejecutar]
+
+permissions: {}
+
+concurrency:
+  group: retirar-simon-biblioteca
+  cancel-in-progress: false
+
+jobs:
+  retirar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Revisar el servidor
+        if: inputs.modo == 'revisar'
+        uses: appleboy/ssh-action@029f5b4aeeeb58fdfe1410a5d17f967dacf36262 # v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            set -u
+            si() { if "$@" >/dev/null 2>&1; then echo "sí"; else echo "no"; fi; }
+            echo "sudo sin clave: $(si sudo -n true)"
+            echo "servicio activo: $(systemctl is-active simon-biblioteca 2>/dev/null || true)"
+            echo "servicio habilitado: $(systemctl is-enabled simon-biblioteca 2>/dev/null || true)"
+            echo "existe /srv/simon-biblioteca: $(si sudo -n test -d /srv/simon-biblioteca)"
+            echo "existe /var/lib/simon-biblioteca: $(si sudo -n test -d /var/lib/simon-biblioteca)"
+            echo "existe tickets.json: $(si sudo -n test -f /var/lib/simon-biblioteca/tickets.json)"
+            echo "existe /etc/simon-biblioteca.env: $(si sudo -n test -f /etc/simon-biblioteca.env)"
+            echo "tamaño /srv/simon-biblioteca: $(sudo -n du -sh /srv/simon-biblioteca 2>/dev/null | cut -f1)"
+            echo "python3: $(si command -v python3)"
+            echo "caddy: $(si command -v caddy) / activo: $(systemctl is-active caddy 2>/dev/null || true)"
+            echo "archivos de Caddy que nombran simon.tecnotics.cl:"
+            sudo -n grep -rl 'simon\.tecnotics\.cl' /etc/caddy 2>/dev/null || echo "  (ninguno o sin permiso)"
+            echo "líneas que abren un bloque simon (número de línea):"
+            sudo -n grep -rn '^[[:space:]]*\(https\?://\)\?simon\.tecnotics\.cl' /etc/caddy 2>/dev/null | cut -d: -f1,2 || true
+            echo "imports en el Caddyfile: $(sudo -n grep -c '^[[:space:]]*import' /etc/caddy/Caddyfile 2>/dev/null || echo 0)"
+            echo "espacio libre en /root: $(sudo -n df -h /root 2>/dev/null | awk 'NR==2{print $4}')"
