@@ -71,13 +71,12 @@ jobs:
             for d in /srv/simon-biblioteca /var/lib/simon-biblioteca; do
               echo "   $(sudo -n stat -c '%F' "$d") -> $(sudo -n readlink -f "$d") ($(sudo -n find -L "$d" -mindepth 1 | wc -l) elementos)"
             done
-            exit 1
             sudo -n mkdir -p /root/respaldos
             sudo -n chmod 700 /root/respaldos
             EXTRA=""
             [ -f /etc/systemd/system/simon-biblioteca.service ] && EXTRA=/etc/systemd/system/simon-biblioteca.service
             set +e
-            TARERR="$(sudo -n tar czf "$COPIA" /srv/simon-biblioteca /var/lib/simon-biblioteca /etc/simon-biblioteca.env "$CF" $EXTRA 2>&1 >/dev/null)"
+            TARERR="$(sudo -n tar czf "$COPIA" /srv/simon-biblioteca /var/lib/simon-biblioteca /var/lib/private/simon-biblioteca /etc/simon-biblioteca.env "$CF" $EXTRA 2>&1 >/dev/null)"
             RC=$?
             set -e
             echo "   tar terminó con código $RC"
@@ -87,7 +86,7 @@ jobs:
             LISTA="$(sudo -n tar tzf "$COPIA")"
             echo "   entradas: $(wc -l <<<"$LISTA"); de var/lib y etc:"
             grep -E '^(var/lib|etc)/' <<<"$LISTA" | sed 's/^/     /' || true
-            grep -q 'var/lib/simon-biblioteca/tickets.json' <<<"$LISTA"
+            grep -q 'var/lib/private/simon-biblioteca/tickets.json' <<<"$LISTA"
             grep -q '^srv/simon-biblioteca/' <<<"$LISTA"
             echo "   copia lista: $COPIA ($(sudo -n du -h "$COPIA" | cut -f1), $(wc -l <<<"$LISTA") entradas)"
 
@@ -142,7 +141,8 @@ jobs:
 
             echo "4) Borrar carpetas (la copia ya está)"
             sudo -n test -s "$COPIA"
-            sudo -n rm -rf /srv/simon-biblioteca /var/lib/simon-biblioteca
+            sudo -n rm -rf /srv/simon-biblioteca /var/lib/simon-biblioteca /var/lib/private/simon-biblioteca
+            echo "   existe /var/lib/private/simon-biblioteca: $(sudo -n test -e /var/lib/private/simon-biblioteca && echo sí || echo no)"
             echo "   existe /srv/simon-biblioteca: $(sudo -n test -e /srv/simon-biblioteca && echo sí || echo no)"
             echo "   existe /var/lib/simon-biblioteca: $(sudo -n test -e /var/lib/simon-biblioteca && echo sí || echo no)"
             echo "   puerto 3011 escuchando: $(sudo -n ss -ltn 2>/dev/null | grep -c ':3011 ' || true)"
