@@ -50,3 +50,86 @@ jobs:
             sudo -n grep -rn '^[[:space:]]*\(https\?://\)\?simon\.tecnotics\.cl' /etc/caddy 2>/dev/null | cut -d: -f1,2 || true
             echo "imports en el Caddyfile: $(sudo -n grep -c '^[[:space:]]*import' /etc/caddy/Caddyfile 2>/dev/null || echo 0)"
             echo "espacio libre en /root: $(sudo -n df -h /root 2>/dev/null | awk 'NR==2{print $4}')"
+
+      - name: Respaldar, quitar de Caddy, apagar y borrar
+        if: inputs.modo == 'ejecutar'
+        uses: appleboy/ssh-action@029f5b4aeeeb58fdfe1410a5d17f967dacf36262 # v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            COPIA=/root/respaldos/simon-biblioteca-2026-12-04.tar.gz
+            CF=/etc/caddy/Caddyfile
+            CFCOPIA=/etc/caddy/Caddyfile.antes-de-retirar-simon-2026-12-04
+            NUEVO=/etc/caddy/Caddyfile.nuevo-sin-simon
+
+            echo "1) Copia de respaldo"
+            sudo -n mkdir -p /root/respaldos
+            sudo -n chmod 700 /root/respaldos
+            EXTRA=""
+            [ -f /etc/systemd/system/simon-biblioteca.service ] && EXTRA=/etc/systemd/system/simon-biblioteca.service
+            sudo -n tar czf "$COPIA" /srv/simon-biblioteca /var/lib/simon-biblioteca /etc/simon-biblioteca.env "$CF" $EXTRA 2>/dev/null
+            sudo -n chmod 600 "$COPIA"
+            sudo -n tar tzf "$COPIA" | grep -q 'var/lib/simon-biblioteca/tickets.json'
+            sudo -n tar tzf "$COPIA" | grep -q '^srv/simon-biblioteca/'
+            echo "   copia lista: $COPIA ($(sudo -n du -h "$COPIA" | cut -f1), $(sudo -n tar tzf "$COPIA" | wc -l) entradas)"
+
+            echo "2) Quitar el bloque simon.tecnotics.cl de Caddy"
+            sudo -n cp -p "$CF" "$CFCOPIA"
+            sudo -n python3 - "$CF" "$NUEVO" <<'PY'
+            import re, sys
+            src, dst = sys.argv[1], sys.argv[2]
+            lines = open(src, encoding="utf-8").read().split("\n")
+            pat = re.compile(r"^\s*(https?://)?simon\.tecnotics\.cl\b")
+            starts = [i for i, l in enumerate(lines) if pat.match(l)]
+            if len(starts) != 1:
+                sys.exit("se esperaba un solo bloque simon, hay %d" % len(starts))
+            s = starts[0]
+            head = lines[s].split("{")[0]
+            if "," in head or len(head.split()) != 1 or "{" not in lines[s]:
+                sys.exit("la línea del bloque comparte direcciones o no abre llave; no se toca")
+            depth, e = 0, None
+            for i in range(s, len(lines)):
+                code = lines[i].split("#")[0]
+                depth += code.count("{") - code.count("}")
+                if depth == 0:
+                    e = i
+                    break
+            if e is None:
+                sys.exit("no se encontró el cierre del bloque")
+            while e + 1 < len(lines) and lines[e + 1].strip() == "":
+                e += 1
+            out = lines[:s] + lines[e + 1:]
+            text = "\n".join(out)
+            if "simon.tecnotics.cl" in text:
+                sys.exit("aún queda una mención a simon.tecnotics.cl")
+            open(dst, "w", encoding="utf-8").write(text)
+            print("   bloque quitado: %d líneas" % (e + 1 - s))
+            PY
+            sudo -n chmod --reference="$CF" "$NUEVO"
+            sudo -n chown --reference="$CF" "$NUEVO"
+            sudo -n caddy validate --config "$NUEVO" --adapter caddyfile >/dev/null 2>&1 || { echo "   ERROR: la configuración nueva no valida; no se cambió nada"; sudo -n rm -f "$NUEVO"; exit 1; }
+            echo "   configuración nueva válida"
+            sudo -n mv "$NUEVO" "$CF"
+            if ! sudo -n systemctl reload caddy; then
+              echo "   ERROR al recargar; se vuelve a la configuración anterior"
+              sudo -n cp -p "$CFCOPIA" "$CF"; sudo -n systemctl reload caddy || true; exit 1
+            fi
+            echo "   Caddy recargado: $(systemctl is-active caddy)"
+
+            echo "3) Apagar y desactivar el servicio"
+            sudo -n systemctl disable --now simon-biblioteca >/dev/null 2>&1
+            echo "   activo: $(systemctl is-active simon-biblioteca 2>/dev/null || true) / habilitado: $(systemctl is-enabled simon-biblioteca 2>/dev/null || true)"
+            sudo -n rm -f /etc/simon-biblioteca.env
+            echo "   /etc/simon-biblioteca.env borrado"
+
+            echo "4) Borrar carpetas (la copia ya está)"
+            sudo -n test -s "$COPIA"
+            sudo -n rm -rf /srv/simon-biblioteca /var/lib/simon-biblioteca
+            echo "   existe /srv/simon-biblioteca: $(sudo -n test -e /srv/simon-biblioteca && echo sí || echo no)"
+            echo "   existe /var/lib/simon-biblioteca: $(sudo -n test -e /var/lib/simon-biblioteca && echo sí || echo no)"
+            echo "   puerto 3011 escuchando: $(sudo -n ss -ltn 2>/dev/null | grep -c ':3011 ' || true)"
+            echo "   tecnotics-web activo: $(systemctl is-active tecnotics-web 2>/dev/null || true)"
+            echo "LISTO"
