@@ -72,9 +72,10 @@ jobs:
             [ -f /etc/systemd/system/simon-biblioteca.service ] && EXTRA=/etc/systemd/system/simon-biblioteca.service
             sudo -n tar czf "$COPIA" /srv/simon-biblioteca /var/lib/simon-biblioteca /etc/simon-biblioteca.env "$CF" $EXTRA 2>/dev/null
             sudo -n chmod 600 "$COPIA"
-            sudo -n tar tzf "$COPIA" | grep -q 'var/lib/simon-biblioteca/tickets.json'
-            sudo -n tar tzf "$COPIA" | grep -q '^srv/simon-biblioteca/'
-            echo "   copia lista: $COPIA ($(sudo -n du -h "$COPIA" | cut -f1), $(sudo -n tar tzf "$COPIA" | wc -l) entradas)"
+            LISTA="$(sudo -n tar tzf "$COPIA")"
+            grep -q 'var/lib/simon-biblioteca/tickets.json' <<<"$LISTA"
+            grep -q '^srv/simon-biblioteca/' <<<"$LISTA"
+            echo "   copia lista: $COPIA ($(sudo -n du -h "$COPIA" | cut -f1), $(wc -l <<<"$LISTA") entradas)"
 
             echo "2) Quitar el bloque simon.tecnotics.cl de Caddy"
             sudo -n cp -p "$CF" "$CFCOPIA"
