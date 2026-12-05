@@ -68,6 +68,10 @@ jobs:
             NUEVO=/etc/caddy/Caddyfile.nuevo-sin-simon
 
             echo "1) Copia de respaldo"
+            for d in /srv/simon-biblioteca /var/lib/simon-biblioteca; do
+              echo "   $(sudo -n stat -c '%F' "$d") -> $(sudo -n readlink -f "$d") ($(sudo -n find -L "$d" -mindepth 1 | wc -l) elementos)"
+            done
+            exit 1
             sudo -n mkdir -p /root/respaldos
             sudo -n chmod 700 /root/respaldos
             EXTRA=""
