@@ -60,6 +60,8 @@ jobs:
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           script: |
             set -euo pipefail
+            trap 'echo "   falló la línea $LINENO (código $?)"' ERR
+            echo "shell: $BASH_VERSION"
             COPIA=/root/respaldos/simon-biblioteca-2026-12-04.tar.gz
             CF=/etc/caddy/Caddyfile
             CFCOPIA=/etc/caddy/Caddyfile.antes-de-retirar-simon-2026-12-04
@@ -70,7 +72,13 @@ jobs:
             sudo -n chmod 700 /root/respaldos
             EXTRA=""
             [ -f /etc/systemd/system/simon-biblioteca.service ] && EXTRA=/etc/systemd/system/simon-biblioteca.service
-            sudo -n tar czf "$COPIA" /srv/simon-biblioteca /var/lib/simon-biblioteca /etc/simon-biblioteca.env "$CF" $EXTRA 2>/dev/null
+            set +e
+            TARERR="$(sudo -n tar czf "$COPIA" /srv/simon-biblioteca /var/lib/simon-biblioteca /etc/simon-biblioteca.env "$CF" $EXTRA 2>&1 >/dev/null)"
+            RC=$?
+            set -e
+            echo "   tar terminó con código $RC"
+            grep -v 'Removing leading' <<<"$TARERR" | sed 's/^/   tar: /' || true
+            [ "$RC" -le 1 ]
             sudo -n chmod 600 "$COPIA"
             LISTA="$(sudo -n tar tzf "$COPIA")"
             grep -q 'var/lib/simon-biblioteca/tickets.json' <<<"$LISTA"
