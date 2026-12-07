@@ -27,5 +27,5 @@ Paquetes elegidos (en `.agents/equipo.json`): Base, Web, Datos, GitHub Actions.
 | `supabase-rls-policies` | programador-analista | Web | https://github.com/github/awesome-copilot/tree/93fc8b9ee3ef/skills/supabase-rls-policies | MIT |
 | `webapp-testing` | programador-analista | Web | https://github.com/anthropics/skills/tree/e4bb5d960d87/skills/webapp-testing | Apache-2.0 |
 | `sql-code-review` | programador-analista | Datos | https://github.com/github/awesome-copilot/tree/93fc8b9ee3ef/skills/sql-code-review | MIT |
-| `authoring-github-workflows` | programador-analista | GitHub Actions | https://github.com/managedcode/dotnet-skills/tree/6c69830ec1b8/catalog/Tools/Official-DotNet-Authoring-Github-Workflows/skills/authoring-github-workflows | MIT |
+| `authoring-github-workflows` | programador-analista | GitHub Actions | https://github.com/managedcode/dotnet-skills/tree/c4b18fba0268/catalog/Tools/Official-DotNet-Authoring-Github-Workflows/skills/authoring-github-workflows | MIT |
 | `github-actions-hardening` | programador-analista | GitHub Actions | https://github.com/github/awesome-copilot/tree/93fc8b9ee3ef/skills/github-actions-hardening | MIT |

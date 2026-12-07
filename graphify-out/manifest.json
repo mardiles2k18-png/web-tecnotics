@@ -1,0 +1,476 @@
+{
+  ".github/workflows/deploy.yml": {
+    "mtime": 1795785974.9132633,
+    "seen": 1795786024.8781853,
+    "ast_hash": "4ca9162c44ece8664bba444e095210cb",
+    "semantic_hash": ""
+  },
+  ".github/workflows/sync-prices.yml": {
+    "mtime": 1795785974.9132633,
+    "seen": 1795786024.8781924,
+    "ast_hash": "69217c0fa17e89477f37b2bb050efb63",
+    "semantic_hash": ""
+  },
+  "guardar.sh": {
+    "mtime": 1795786019.2657247,
+    "seen": 1795786024.8781953,
+    "ast_hash": "000efb618348ca73c87248f3f60a94a4",
+    "semantic_hash": ""
+  },
+  "next-env.d.ts": {
+    "mtime": 1795785974.9187675,
+    "seen": 1795786024.8781967,
+    "ast_hash": "90426577ad8f38459f3e566411c85589",
+    "semantic_hash": ""
+  },
+  "next.config.mjs": {
+    "mtime": 1795785974.9187675,
+    "seen": 1795786024.8781984,
+    "ast_hash": "47b9c722b10004f7e5d3860e1cec2168",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1795785974.9197679,
+    "seen": 1795786024.8781998,
+    "ast_hash": "a65772bc3661722c188d825e3bf6563d",
+    "semantic_hash": ""
+  },
+  "pnpm-workspace.yaml": {
+    "mtime": 1795785974.920771,
+    "seen": 1795786024.878201,
+    "ast_hash": "aa3358047aa084b0250393604fb6d698",
+    "semantic_hash": ""
+  },
+  "postcss.config.mjs": {
+    "mtime": 1795785974.920771,
+    "seen": 1795786024.8782024,
+    "ast_hash": "bbb11f992f867dd7b5e4b6cb05b4f246",
+    "semantic_hash": ""
+  },
+  "scripts/dev.ps1": {
+    "mtime": 1795785975.055469,
+    "seen": 1795786024.8782034,
+    "ast_hash": "3c9b70f40809e211422db735c298548a",
+    "semantic_hash": ""
+  },
+  "scripts/seed-admin.mjs": {
+    "mtime": 1795785975.055469,
+    "seen": 1795786024.8782048,
+    "ast_hash": "a548d21185e7a89d91d6b02a7cc4be8d",
+    "semantic_hash": ""
+  },
+  "src/app/admin/actions.ts": {
+    "mtime": 1795785975.0574708,
+    "seen": 1795786024.878206,
+    "ast_hash": "6c46ae3e689b3c733008a12e314061d7",
+    "semantic_hash": ""
+  },
+  "src/app/admin/cambiar-clave/page.tsx": {
+    "mtime": 1795785975.0574708,
+    "seen": 1795786024.8782074,
+    "ast_hash": "f16824e7a8da8f313e92b44bfd88eff5",
+    "semantic_hash": ""
+  },
+  "src/app/admin/layout.tsx": {
+    "mtime": 1795785975.0584688,
+    "seen": 1795786024.878209,
+    "ast_hash": "317a4f469970b0c44b2e44581b547f5a",
+    "semantic_hash": ""
+  },
+  "src/app/admin/login/page.tsx": {
+    "mtime": 1795785975.0584688,
+    "seen": 1795786024.8782103,
+    "ast_hash": "e03788552a1ede7bc3435e325bf35ac8",
+    "semantic_hash": ""
+  },
+  "src/app/admin/page.tsx": {
+    "mtime": 1795785975.0584688,
+    "seen": 1795786024.8782122,
+    "ast_hash": "d9fddd639f9fbd09a3f7703f569038ae",
+    "semantic_hash": ""
+  },
+  "src/app/admin/productos/[slug]/page.tsx": {
+    "mtime": 1795785975.0604718,
+    "seen": 1795786024.8782132,
+    "ast_hash": "ef361665af50d7d8733976ca2c12880a",
+    "semantic_hash": ""
+  },
+  "src/app/admin/ventas/page.tsx": {
+    "mtime": 1795785975.0604718,
+    "seen": 1795786024.8782148,
+    "ast_hash": "e7ff96565b89bc6221839956b8da69d5",
+    "semantic_hash": ""
+  },
+  "src/app/api/cron/sync-prices/route.ts": {
+    "mtime": 1795785975.0624712,
+    "seen": 1795786024.8782163,
+    "ast_hash": "0c9c507e065f336d83de681e1856e870",
+    "semantic_hash": ""
+  },
+  "src/app/api/visits/route.ts": {
+    "mtime": 1795785975.0624712,
+    "seen": 1795786024.8782177,
+    "ast_hash": "a39942cb4860da3424952756d9bc0fd8",
+    "semantic_hash": ""
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1795785975.063472,
+    "seen": 1795786024.878219,
+    "ast_hash": "a75da21b086ce03f14c2a5cbbfac3340",
+    "semantic_hash": ""
+  },
+  "src/app/page.tsx": {
+    "mtime": 1795785975.063472,
+    "seen": 1795786024.8782203,
+    "ast_hash": "6b0631aa442e3a049218081d7af5501b",
+    "semantic_hash": ""
+  },
+  "src/app/robots.ts": {
+    "mtime": 1795785975.063472,
+    "seen": 1795786024.8782215,
+    "ast_hash": "fc71bae9ef4feb909568a830242db2c1",
+    "semantic_hash": ""
+  },
+  "src/app/servicios/page.tsx": {
+    "mtime": 1795785975.0644717,
+    "seen": 1795786024.8782234,
+    "ast_hash": "0c2db56764afa1bf9b4017f5e66cdde7",
+    "semantic_hash": ""
+  },
+  "src/app/sitemap.ts": {
+    "mtime": 1795785975.0644717,
+    "seen": 1795786024.8782244,
+    "ast_hash": "3d961b314b30dd210f2b6ca2014dbf76",
+    "semantic_hash": ""
+  },
+  "src/app/tienda/monitor-de-sistema/page.tsx": {
+    "mtime": 1795785975.0654707,
+    "seen": 1795786024.8782263,
+    "ast_hash": "d1474aa7e79fe87bbb3aaedeca07cb36",
+    "semantic_hash": ""
+  },
+  "src/app/tienda/page.tsx": {
+    "mtime": 1795785975.06647,
+    "seen": 1795786024.8782272,
+    "ast_hash": "f27b5f8fb9b968ef6d58f975b3e46ada",
+    "semantic_hash": ""
+  },
+  "src/components/AdminFlash.tsx": {
+    "mtime": 1795785975.06647,
+    "seen": 1795786024.8782284,
+    "ast_hash": "1dbf01c61bfd5a99269b6797bfd57bc0",
+    "semantic_hash": ""
+  },
+  "src/components/Footer.tsx": {
+    "mtime": 1795785975.06647,
+    "seen": 1795786024.87823,
+    "ast_hash": "ec617a1a7e74ea941ed53939d982a85a",
+    "semantic_hash": ""
+  },
+  "src/components/Header.tsx": {
+    "mtime": 1795785975.067471,
+    "seen": 1795786024.8782313,
+    "ast_hash": "eb7cd28395980e1a4ca7074caf417a48",
+    "semantic_hash": ""
+  },
+  "src/components/SectionHeading.tsx": {
+    "mtime": 1795785975.067471,
+    "seen": 1795786024.8782325,
+    "ast_hash": "03ef1c2d896eb3301dede56d380c41af",
+    "semantic_hash": ""
+  },
+  "src/components/StockBadge.tsx": {
+    "mtime": 1795785975.067471,
+    "seen": 1795786024.878234,
+    "ast_hash": "fdbfd7c2db1eb1b92c6224ea072bd2f6",
+    "semantic_hash": ""
+  },
+  "src/components/VisitCounter.tsx": {
+    "mtime": 1795785975.067471,
+    "seen": 1795786024.878235,
+    "ast_hash": "81705d65bccfb73ade4246a5baccd357",
+    "semantic_hash": ""
+  },
+  "src/lib/admin-auth.ts": {
+    "mtime": 1795785975.0684714,
+    "seen": 1795786024.878236,
+    "ast_hash": "e2d1a8fb394bfbbef00912742f4b968a",
+    "semantic_hash": ""
+  },
+  "src/lib/db.ts": {
+    "mtime": 1795785975.0684714,
+    "seen": 1795786024.8782377,
+    "ast_hash": "011ff61304c9049504299fe96c8f1924",
+    "semantic_hash": ""
+  },
+  "src/lib/digitalcode.ts": {
+    "mtime": 1795785975.0684714,
+    "seen": 1795786024.878239,
+    "ast_hash": "55d3d4502dad0278b1d76d881670fb5a",
+    "semantic_hash": ""
+  },
+  "src/lib/monitor-sistema.ts": {
+    "mtime": 1795785975.069471,
+    "seen": 1795786024.87824,
+    "ast_hash": "38cce66999b3bb95124cf54d716d7a5d",
+    "semantic_hash": ""
+  },
+  "src/lib/site.ts": {
+    "mtime": 1795785975.069471,
+    "seen": 1795786024.8782413,
+    "ast_hash": "e8e07a72d4b295818f5f0e8dfdc5604c",
+    "semantic_hash": ""
+  },
+  "src/lib/store.ts": {
+    "mtime": 1795785975.07047,
+    "seen": 1795786024.8782427,
+    "ast_hash": "4afdb638ebe90013f4cd852c63ef81a0",
+    "semantic_hash": ""
+  },
+  "tailwind.config.ts": {
+    "mtime": 1795785975.07047,
+    "seen": 1795786024.878244,
+    "ast_hash": "fce854e15d1021099fef857f6aad9cd7",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1795785975.07047,
+    "seen": 1795786024.8782449,
+    "ast_hash": "8cf5157b45cb54bf163e34423ab4fbaf",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796330236.348533,
+    "seen": 1796330281.649391,
+    "ast_hash": "7c334ea5e4bd488707fa66b78a2a916a",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1795786020.5132055,
+    "seen": 1795786024.8782475,
+    "ast_hash": "866fe3b58ce3516c13a0fddf9066b011",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795785974.9155304,
+    "seen": 1795786024.8782487,
+    "ast_hash": "756f6504fe2d226f3248b5414722fabd",
+    "semantic_hash": ""
+  },
+  "docs/BITACORA.md": {
+    "mtime": 1795786019.2587292,
+    "seen": 1795786024.8782508,
+    "ast_hash": "4d3e9267709c347f3b485c0732957763",
+    "semantic_hash": ""
+  },
+  "docs/DECISIONES.md": {
+    "mtime": 1795786019.2587292,
+    "seen": 1795786024.878252,
+    "ast_hash": "5a48f86d76e2d0bfa05b0629ad151d07",
+    "semantic_hash": ""
+  },
+  "docs/ESTADO.md": {
+    "mtime": 1795786019.2607255,
+    "seen": 1795786024.878254,
+    "ast_hash": "a2a265dab04163cbfcd6ade73f31ecee",
+    "semantic_hash": ""
+  },
+  "docs/PROYECTO.md": {
+    "mtime": 1795786019.2637253,
+    "seen": 1795786024.8782551,
+    "ast_hash": "feee420fd55d70223eb432548ea9a710",
+    "semantic_hash": ""
+  },
+  "docs/architecture.md": {
+    "mtime": 1795785974.917773,
+    "seen": 1795786024.8782563,
+    "ast_hash": "22a084124dd56179cf5b3515ddb02527",
+    "semantic_hash": ""
+  },
+  "docs/brand.md": {
+    "mtime": 1795785974.917773,
+    "seen": 1795786024.878258,
+    "ast_hash": "117a9c07239f2ca348e37a01d8e68487",
+    "semantic_hash": ""
+  },
+  "docs/diseno/README.md": {
+    "mtime": 1795786019.2597263,
+    "seen": 1795786024.8782592,
+    "ast_hash": "5293fe6fa3b396a4fa854e39b7d8cdab",
+    "semantic_hash": ""
+  },
+  "docs/ideas/README.md": {
+    "mtime": 1795786019.2617245,
+    "seen": 1795786024.8782604,
+    "ast_hash": "f1b3274a5cda5c380cec929477afd4d1",
+    "semantic_hash": ""
+  },
+  "docs/investigacion/README.md": {
+    "mtime": 1795786019.2627273,
+    "seen": 1795786024.8782623,
+    "ast_hash": "131327fc304c6d540d1d604b8d7603b1",
+    "semantic_hash": ""
+  },
+  "docs/planes/README.md": {
+    "mtime": 1795786019.2637253,
+    "seen": 1795786024.878264,
+    "ast_hash": "06f8734690cdc3f56dbabc3b3138f8d7",
+    "semantic_hash": ""
+  },
+  "docs/project-brief.md": {
+    "mtime": 1795785974.9187675,
+    "seen": 1795786024.8782654,
+    "ast_hash": "09d24262dcca204b2bfdae07eb416cf2",
+    "semantic_hash": ""
+  },
+  "docs/roadmap.md": {
+    "mtime": 1795785974.9187675,
+    "seen": 1795786024.878267,
+    "ast_hash": "4182b34e911190350ceb8830641ea015",
+    "semantic_hash": ""
+  },
+  "public/images/brand/tecnotics-card.jpg": {
+    "mtime": 1795785974.9257667,
+    "seen": 1795786024.8782685,
+    "ast_hash": "afd4b31424dd3a91df6ef87c650b911f",
+    "semantic_hash": ""
+  },
+  "public/images/brand/tecnotics-logo-horizontal-transparent.png": {
+    "mtime": 1795785974.9257667,
+    "seen": 1795786024.8782697,
+    "ast_hash": "0e901b0892d47d903e2a72902fe614c7",
+    "semantic_hash": ""
+  },
+  "public/images/brand/tecnotics-logo-horizontal.png": {
+    "mtime": 1795785974.926769,
+    "seen": 1795786024.8782713,
+    "ast_hash": "e35dd0485d778604cce271b7f5abe0fd",
+    "semantic_hash": ""
+  },
+  "public/images/brand/tecnotics-logo-stacked-transparent.png": {
+    "mtime": 1795785974.926769,
+    "seen": 1795786024.8782728,
+    "ast_hash": "bd30c579f76ff4f940e5a062aee56210",
+    "semantic_hash": ""
+  },
+  "public/images/brand/tecnotics-logo-stacked.png": {
+    "mtime": 1795785974.9277675,
+    "seen": 1795786024.8782737,
+    "ast_hash": "d27a056b3b9710a0b77a698c4fa6e84c",
+    "semantic_hash": ""
+  },
+  "public/images/hero-tecnotics.png": {
+    "mtime": 1795785974.9337647,
+    "seen": 1795786024.8782756,
+    "ast_hash": "709c9690eb6e2e5573094bb18a53e6d3",
+    "semantic_hash": ""
+  },
+  "public/images/products/monitor-sistema/interfaz-tecnotics.jpg": {
+    "mtime": 1795785974.9347696,
+    "seen": 1795786024.8782766,
+    "ast_hash": "0afffed1766e48864ef5aff00df324a1",
+    "semantic_hash": ""
+  },
+  "public/images/products/monitor-sistema/tema-futurista.jpg": {
+    "mtime": 1795785974.9357688,
+    "seen": 1795786024.8782775,
+    "ast_hash": "49e710ccefe22a3890c59943d29db640",
+    "semantic_hash": ""
+  },
+  "public/images/products/monitor-sistema/tema-planeta.jpg": {
+    "mtime": 1795785974.9376786,
+    "seen": 1795786024.878279,
+    "ast_hash": "4120a192ee67ca9157bf34fe0f3d2a99",
+    "semantic_hash": ""
+  },
+  "public/images/products/monitor-sistema/vista-angulo.jpg": {
+    "mtime": 1795785974.9386835,
+    "seen": 1795786024.87828,
+    "ast_hash": "10f2577ed17ccce740d163be8a9e0702",
+    "semantic_hash": ""
+  },
+  "public/images/services/service-ai.png": {
+    "mtime": 1795785974.9447038,
+    "seen": 1795786024.878281,
+    "ast_hash": "4cd742259760c4410ae8d58d6ab74512",
+    "semantic_hash": ""
+  },
+  "public/images/services/service-arcade.png": {
+    "mtime": 1795785974.9567056,
+    "seen": 1795786024.878282,
+    "ast_hash": "885fe9e167287926040a9f772c255361",
+    "semantic_hash": ""
+  },
+  "public/images/services/service-hardware.png": {
+    "mtime": 1795785974.9684925,
+    "seen": 1795786024.878283,
+    "ast_hash": "16308cb98329b4c324a811c57dcbb274",
+    "semantic_hash": ""
+  },
+  "public/images/services/service-networks.png": {
+    "mtime": 1795785974.9734957,
+    "seen": 1795786024.878284,
+    "ast_hash": "d37b8e3595cb8440467fff03521db49a",
+    "semantic_hash": ""
+  },
+  "public/images/services/service-security-backup.png": {
+    "mtime": 1795785974.985503,
+    "seen": 1795786024.8782847,
+    "ast_hash": "3276a5f4f84357a1c886b692c5315cc7",
+    "semantic_hash": ""
+  },
+  "public/images/services/service-technical-support.png": {
+    "mtime": 1795785974.9975038,
+    "seen": 1795786024.8782856,
+    "ast_hash": "e2a612c1ae52438dc21f6e1335793c9d",
+    "semantic_hash": ""
+  },
+  "public/videos/monitor-sistema-poster.jpg": {
+    "mtime": 1795785974.9985032,
+    "seen": 1795786024.8782866,
+    "ast_hash": "afc6e226d888e07b687463511f502f9e",
+    "semantic_hash": ""
+  },
+  "public/videos/tecnotics-promo-poster.jpg": {
+    "mtime": 1795785975.0339272,
+    "seen": 1795786024.878287,
+    "ast_hash": "83f0264fc1b81a2a38304a60f6df8db1",
+    "semantic_hash": ""
+  },
+  "public/videos/monitor-sistema-preview.mp4": {
+    "mtime": 1795785975.0005043,
+    "seen": 1795786024.8782883,
+    "ast_hash": "f638e4ea4d0788eae8dcb6338dce8f8f",
+    "semantic_hash": ""
+  },
+  "public/videos/monitor-sistema.mp4": {
+    "mtime": 1795785975.0329247,
+    "seen": 1795786024.8782892,
+    "ast_hash": "0091ee1526f8d3b3683b049771b07993",
+    "semantic_hash": ""
+  },
+  "public/videos/tecnotics-promo.mp4": {
+    "mtime": 1795785975.053459,
+    "seen": 1795786024.8782902,
+    "ast_hash": "2125918a60f960d398f46af7b8b52265",
+    "semantic_hash": ""
+  },
+  "db/schema.sql": {
+    "mtime": 1795785974.9167523,
+    "seen": 1796330281.6493373,
+    "ast_hash": "88fd744880db50d6691fe5626206c146",
+    "semantic_hash": ""
+  },
+  "src/app/globals.css": {
+    "mtime": 1795785975.0624712,
+    "seen": 1796330281.6493628,
+    "ast_hash": "edb5d10f0ad8d9aae79a870cfaf818f4",
+    "semantic_hash": ""
+  },
+  "pnpm-lock.yaml": {
+    "mtime": 1795785974.920771,
+    "seen": 1795786024.878291,
+    "ast_hash": "1e4ffdf326a83b97e599c34b8421698b",
+    "semantic_hash": ""
+  }
+}
