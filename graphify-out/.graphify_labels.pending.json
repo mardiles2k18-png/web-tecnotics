@@ -28,5 +28,5 @@
   "26": "next-env.d.ts",
   "27": "postcss.config.mjs",
   "28": "dev.ps1",
-  "29": "seed-admin.mjs"
+  "29": "visits/route.ts"
 }

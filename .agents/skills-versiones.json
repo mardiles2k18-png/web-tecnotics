@@ -3,5 +3,35 @@
     "url": "https://github.com/managedcode/dotnet-skills",
     "ruta": "catalog/Tools/Official-DotNet-Authoring-Github-Workflows/skills/authoring-github-workflows",
     "commit": "c4b18fba0268273c35c151001b5d4d88b246239b"
+  },
+  "brainstorming": {
+    "url": "https://github.com/obra/superpowers",
+    "ruta": "skills/brainstorming",
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+  },
+  "executing-plans": {
+    "url": "https://github.com/obra/superpowers",
+    "ruta": "skills/executing-plans",
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+  },
+  "requesting-code-review": {
+    "url": "https://github.com/obra/superpowers",
+    "ruta": "skills/requesting-code-review",
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+  },
+  "systematic-debugging": {
+    "url": "https://github.com/obra/superpowers",
+    "ruta": "skills/systematic-debugging",
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+  },
+  "vercel-react-best-practices": {
+    "url": "https://github.com/vercel-labs/agent-skills",
+    "ruta": "skills/react-best-practices",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  "writing-plans": {
+    "url": "https://github.com/obra/superpowers",
+    "ruta": "skills/writing-plans",
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
   }
 }
