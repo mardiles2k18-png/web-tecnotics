@@ -148,9 +148,6 @@ de marketing, SEO, calidad web y Cloudflare. La base incluye
 para revisar y mejorar el código y `performance-profiler` para medir
 el rendimiento antes y después de optimizarlo.
 
-**Elegir IA:** al recibir cada pedido nuevo, usa `elegir-ia` y di en una
-línea qué IA, modelo y esfuerzo conviene, para no gastar créditos de más. Si
-conviene otra IA, ofrécela; el usuario decide.
 
 **Canva:** las piezas gráficas para publicar (afiches, presentaciones,
 redes, portadas) se derivan a Canva con `disenos-canva`. Lo exportado queda
@@ -163,6 +160,36 @@ Si el chat se alarga o vas a dejar el trabajo a mitad de sesión, usa
 Si una skill externa propone guardar archivos en otra ruta (por ejemplo
 `docs/superpowers/`), usa las rutas de esta tabla. El origen y la licencia de
 cada skill están en `.agents/skills/FUENTES.md`.
+
+<!-- politica-ficha-de-reparto:inicio -->
+## Ficha de reparto antes de trabajar
+
+**Ficha de reparto (obligatoria, acordada el 2026-12-11):** antes de hacer
+cualquier trabajo (editar, instalar, descargar, correr comandos o delegar),
+muestra al usuario una ficha corta y espera su «sí». Solo quedan fuera las
+respuestas a preguntas y la lectura de archivos para responderlas. La ficha dice:
+
+- **Pedido**, en una línea.
+- **Lo hace**: qué IA, modelo y nivel según `elegir-ia`, incluida la IA local
+  (nivel 0, sin costo). Si hay varias partes, usa una tabla con una fila por parte.
+- **Agentes**: Creative Studio, Tecnotics Platform o Tecnotics Security, o «ninguno».
+- **Supervisa** y **tiempo estimado**.
+- **Cuota:** cuánto le queda a cada IA asignada (Claude: `get_usage`; Codex: `rate_limits` del
+  último registro en `~/.codex/sessions`; IA local: sin límite), cuánto se estima que gastará
+  la tarea (por trabajos parecidos anteriores) y si **alcanza**. Si alcanza solo para una parte,
+  la ficha dice hasta dónde llegará, dónde quedará el punto de continuación (rama, nota en
+  `docs/memoria/`) y cuándo se renueva la cuota, o propone otra IA para el resto. Usa la
+  ventana más chica (5 horas o semana) y avisa que es una estimación.
+- Cierra con «¿De acuerdo?».
+
+Cada trabajo delegado deja al detenerse, aunque sea por falta de cuota, una nota de
+continuación: qué quedó hecho y probado, qué falta y el primer paso para seguir.
+
+Si el usuario dice «hazlo tú» o «sin ficha», se respeta solo para ese pedido.
+Un trabajo delegado (`delegar.ps1`) cuya ficha Mauricio ya aprobó con Simon **no** muestra otra ficha:
+la IA lo ejecuta directo. El pedido lo indica con «Ficha ya aprobada por Mauricio».
+Si conviene otra IA, ofrécela; el usuario decide.
+<!-- politica-ficha-de-reparto:fin -->
 <!-- equipo:fin -->
 
 ## graphify
