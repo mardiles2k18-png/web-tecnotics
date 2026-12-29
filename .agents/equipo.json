@@ -1,5 +1,6 @@
 {
   "paquetes": [
+    "watch",
     "web",
     "datos",
     "github-actions"

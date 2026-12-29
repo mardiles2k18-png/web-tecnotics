@@ -2,10 +2,11 @@
 
 Los roles (`jefe-de-proyecto`, `programador-analista`, `disenador-grafico`, `investigador`)
 y `marca-tecnotics`, `memoria-de-chat`, `elegir-ia` y `disenos-canva` son de Generador de Proyectos IA Tecnotics. Las demás son open source.
-Paquetes elegidos (en `.agents/equipo.json`): Base, Web, Datos, GitHub Actions.
+Paquetes elegidos (en `.agents/equipo.json`): Base, Watch, Web, Datos, GitHub Actions.
 
 | Skill | Rol | Paquete | Origen | Licencia |
 |---|---|---|---|---|
+| `watch` | investigador | Watch | https://github.com/bradautomates/claude-video/tree/03ceb42f7fa2/skills/watch | MIT |
 | `review-and-refactor` | programador-analista | Base | https://github.com/github/awesome-copilot/tree/93fc8b9ee3ef/skills/review-and-refactor | MIT |
 | `performance-profiler` | programador-analista | Base | https://github.com/JayRHa/agent-skills/tree/f9a456bf34c2/performance-profiler | MIT |
 | `brainstorming` | jefe-de-proyecto | Base | https://github.com/obra/superpowers/tree/522986dabe61/skills/brainstorming | MIT |
