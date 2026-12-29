@@ -1,0 +1,4 @@
+[mcp_servers.chrome-devtools-mcp]
+command = "node"
+args = [".agents/mcp/devtools-brave.mjs"]
+startup_timeout_sec = 60

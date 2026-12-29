@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "chrome-devtools-mcp": {
+      "command": "node",
+      "args": [
+        ".agents/mcp/devtools-brave.mjs"
+      ]
+    }
+  }
+}
